@@ -12,6 +12,16 @@ import org.junit.Test
  * in the same suite.
  */
 class RemoteControlUrlRulesTest {
+    @Test
+    fun connectedLabelHidesConnectionData() {
+        assertEquals("http://localhost:1234", RemoteControlUrlRules.displayOrigin("http://localhost:1234/?token=sample"))
+        assertEquals("https://zcode.z.ai", RemoteControlUrlRules.displayOrigin("https://user@zcode.z.ai:443/remote/demo?token=sample#fragment"))
+        assertEquals("https://[::1]:8043", RemoteControlUrlRules.displayOrigin("https://[::1]:8043/?token=sample"))
+        assertNull(RemoteControlUrlRules.displayOrigin("malformed input"))
+        assertNull(RemoteControlUrlRules.displayOrigin("zcode://remote?token=sample"))
+    }
+
+
     private val defaultRemoteUrl = "https://zcode.z.ai/remote"
     private val releaseConfig = RemoteControlUrlPolicyConfig(
         debug = false,

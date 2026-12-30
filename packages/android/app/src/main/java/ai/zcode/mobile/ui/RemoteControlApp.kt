@@ -77,6 +77,7 @@ import ai.zcode.mobile.remote.DirectServerDraft
 import ai.zcode.mobile.remote.DirectServerSaveResult
 import ai.zcode.mobile.remote.DirectServerStore
 import ai.zcode.mobile.remote.RemoteControlRecentLink
+import ai.zcode.mobile.remote.RemoteControlUrlRules
 import ai.zcode.mobile.remote.RemoteControlUrlPolicy
 import ai.zcode.mobile.remote.displaySubtitle
 import ai.zcode.mobile.remote.displayTitle
@@ -849,7 +850,7 @@ private fun RemoteControlTopBar(
                 style = MaterialTheme.typography.titleSmall,
             )
             Text(
-                text = remoteUrl,
+                text = RemoteControlUrlRules.displayOrigin(remoteUrl) ?: stringResource(R.string.app_name),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.labelSmall,

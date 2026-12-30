@@ -87,6 +87,15 @@ object RemoteControlUrlRules {
         return (scheme == "http" || scheme == "https") && isDebugHost(host)
     }
 
+    /** Only the origin belongs in the toolbar. Connection links carry credentials. */
+    fun displayOrigin(url: String): String? {
+        val uri = parse(url) ?: return null
+        val scheme = uri.scheme?.lowercase() ?: return null
+        if (scheme != "https" && scheme != "http") return null
+        val host = uri.host?.removeSurrounding("[", "]") ?: return null
+        return normalizeOrigin(scheme, host, uri.port)
+    }
+
     fun normalizeOrigin(scheme: String, host: String, port: Int): String {
         val defaultPort = if (scheme == "https") 443 else 80
         val effectivePort = if (port > 0) port else defaultPort
