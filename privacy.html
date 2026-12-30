@@ -20,23 +20,22 @@
 
 <h1>Privacy Policy</h1>
 <p class="meta"><strong>App:</strong> ZCode Mobile (Android) &middot; application ID <code>ai.zcode.mobile</code><br>
-<strong>Effective date:</strong> October 27, 2026 &middot; <strong>Version:</strong> 1.0</p>
+<strong>Effective date:</strong> December 30, 2026 &middot; <strong>Version:</strong> 1.1</p>
 
 <p>This Privacy Policy describes how the ZCode Mobile Android application (the “App”) handles
 information. The App is an open-source remote-control client for the ZCode coding agent. It is
 designed to store your data on your own devices and to connect only to servers <em>you</em>
-choose. The App does not operate its own backend service and does not collect analytics.</p>
+choose. The publisher, NabuxAi, does not operate a backend for this client. The QR scanner uses Google ML Kit as described below.</p>
 
 <h2>1. Summary</h2>
 <ul>
   <li>The App stores its settings (saved server addresses, access tokens, and a short list of
       recently opened links) <strong>only on your device</strong>, in app-private storage.</li>
-  <li>The App has <strong>no analytics, no advertising, no trackers</strong>, and we never sell
-      or rent data.</li>
+  <li>The App has no ads. We never sell or rent your data.</li>
   <li>Chat and task data you see in the App lives on the computer running ZCode (your desktop or
       your own self-hosted server) — not on any server operated by us.</li>
   <li>Camera frames used for QR scanning are processed <strong>on the device only</strong> and are
-      never stored or transmitted.</li>
+      never stored or transmitted. Google ML Kit sends technical data about the scanner to Google.</li>
 </ul>
 
 <h2>2. Information the App stores on your device</h2>
@@ -75,10 +74,15 @@ by the ZCode instance you connect to, not by us:</p>
 </ul>
 
 <h2>5. Information we share</h2>
-<p>We do not share information with third parties. There are no advertising networks, analytics
-providers, or data brokers in the App. The only parties that process your data are the ones you
-yourself connect to: your relay provider (Z.ai) and the operator of the server you add
-(usually you).</p>
+<p>Your chosen server processes your messages and tasks. If you use the relay, Z.ai also processes
+the connection and sign-in. No advertising network receives your data from the App.</p>
+<p><strong>QR scanner diagnostics.</strong> The bundled Google ML Kit barcode scanner processes images
+on your phone. Its SDK sends device and operating system details, app and SDK versions,
+an installation identifier, feature events, settings such as image resolution, processing times,
+input and output sizes, and error codes to Google over HTTPS for diagnostics and usage analytics.
+This technical data does not include camera frames. See
+<a href="https://developers.google.com/ml-kit/android-data-disclosure">Google’s ML Kit data disclosure</a>
+and <a href="https://policies.google.com/privacy">Google’s privacy policy</a> for details.</p>
 
 <h2>6. Children</h2>
 <p>The App is a developer tool, is not directed at children under 13 (or the equivalent minimum
@@ -104,8 +108,7 @@ official relay use HTTPS. Connections to self-hosted servers use the scheme you 
 version; material changes will be reflected in the App's repository release notes.</p>
 
 <h2>10. Contact</h2>
-<p>This App is published as an open-source project. If you have questions about this policy,
-open an issue at
+<p>For privacy questions or deletion requests, email <a href="mailto:support@nabuxai.com">support@nabuxai.com</a>. Please do not post server addresses, tokens, or private messages in public issues. For public bug reports, use
 <a href="https://github.com/shm379/ZCode/issues">github.com/shm379/ZCode/issues</a>.</p>
 
 </body>
